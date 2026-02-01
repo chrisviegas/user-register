@@ -1,8 +1,9 @@
 from src.models.connection.db_connection_handler import DbConnectionHandler
 from src.models.entities.user import User
+from src.models.repositories.interfaces.user_repository import IUserRepository
 
 
-class UserRepository:
+class UserRepository(IUserRepository):
     def __init__(self, db_conn: DbConnectionHandler) -> None:
         self.db_conn = db_conn
 
