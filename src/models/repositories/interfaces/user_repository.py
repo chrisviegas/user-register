@@ -9,5 +9,5 @@ class IUserRepository(ABC):
         pass
 
     @abstractmethod
-    def get_user(self, id: int) -> list[User]:
+    def get_user(self, person_name: str) -> list[User]:
         pass

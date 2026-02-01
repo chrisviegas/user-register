@@ -18,7 +18,7 @@ class UserRepository(IUserRepository):
                 db.session.rollback()  # type: ignore
                 raise e
 
-    def get_user(self, id: int) -> list[User]:
+    def get_user(self, person_name: str) -> list[User]:
         with self.db_conn as db:
-            users = db.session.query(User).filter(User.id == id).all()  # type: ignore
+            users = db.session.query(User).filter(User.person_name == person_name).all()  # type: ignore
             return users
