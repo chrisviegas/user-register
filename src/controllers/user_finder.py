@@ -1,4 +1,5 @@
 from src.controllers.interfaces.user_finder import IUserFinder
+from src.errors.error_types.http_not_found import HttpNotFoundError
 from src.models.entities.user import User
 from src.models.repositories.interfaces.user_repository import IUserRepository
 
@@ -15,7 +16,7 @@ class UserFinder(IUserFinder):
         users = self.__user_repo.get_user(person_name=person_name)
 
         if not users or len(users) == 0:
-            raise Exception("User was not find.")
+            raise HttpNotFoundError("User was not found.")
 
         return users
 

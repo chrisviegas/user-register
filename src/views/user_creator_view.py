@@ -1,4 +1,5 @@
 from src.controllers.interfaces.user_creator import IUserCreator
+from src.errors.error_handler import handle_errors
 from src.views.http_types.http_request import HttpRequest
 from src.views.http_types.http_response import HttpResponse
 
@@ -16,4 +17,4 @@ class UserCreatorView:
 
             return HttpResponse(status_code=201, body=response)
         except Exception as e:
-            return HttpResponse(body={"error": str(e)}, status_code=500)
+            return handle_errors(e)

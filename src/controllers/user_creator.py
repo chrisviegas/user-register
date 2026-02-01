@@ -1,4 +1,5 @@
 from src.controllers.interfaces.user_creator import IUserCreator
+from src.errors.error_types.http_bad_request import HttpBadRequest
 from src.models.repositories.interfaces.user_repository import IUserRepository
 
 
@@ -18,7 +19,7 @@ class UserCreator(IUserCreator):
         if not user or len(user) == 0:
             return
 
-        raise Exception("User already exists.")
+        raise HttpBadRequest("User already exists.")
 
     def __create_user(self, person_name: str, age: int, height: float) -> None:
         self.__user_repo.insert_user(person_name=person_name, age=age, height=height)
