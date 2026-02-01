@@ -34,3 +34,6 @@ Pipfile.lock
 # Environment variables
 .env
 .env.local
+
+# Some others
+schema.db
