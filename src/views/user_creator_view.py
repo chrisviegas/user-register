@@ -14,6 +14,6 @@ class UserCreatorView:
             height = req.body["height"]  # type:ignore
             response = self.__controller.insert_user(person_name, age, height)
 
-            return HttpResponse(status_code=200, body=response)
+            return HttpResponse(status_code=201, body=response)
         except Exception as e:
             return HttpResponse(body={"error": str(e)}, status_code=500)
