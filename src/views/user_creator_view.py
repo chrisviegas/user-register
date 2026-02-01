@@ -1,5 +1,6 @@
 from src.controllers.interfaces.user_creator import IUserCreator
 from src.errors.error_handler import handle_errors
+from src.validators.user_creator_validator import user_creator_validator
 from src.views.http_types.http_request import HttpRequest
 from src.views.http_types.http_response import HttpResponse
 
@@ -10,6 +11,7 @@ class UserCreatorView:
 
     def handle_insert_user(self, req: HttpRequest) -> HttpResponse:
         try:
+            user_creator_validator(req)
             person_name = req.body["person_name"]  # type:ignore
             age = req.body["age"]  # type:ignore
             height = req.body["height"]  # type:ignore
