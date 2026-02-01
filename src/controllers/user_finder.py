@@ -1,8 +1,9 @@
+from src.controllers.interfaces.user_finder import IUserFinder
 from src.models.entities.user import User
 from src.models.repositories.interfaces.user_repository import IUserRepository
 
 
-class UserFinder:
+class UserFinder(IUserFinder):
     def __init__(self, user_repo: IUserRepository) -> None:
         self.__user_repo = user_repo
 

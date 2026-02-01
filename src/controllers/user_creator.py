@@ -1,7 +1,8 @@
+from src.controllers.interfaces.user_creator import IUserCreator
 from src.models.repositories.interfaces.user_repository import IUserRepository
 
 
-class UserCreator:
+class UserCreator(IUserCreator):
     def __init__(self, user_repo: IUserRepository) -> None:  # dependency inversion
         self.__user_repo = user_repo
 
